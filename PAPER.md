@@ -4,7 +4,37 @@
 
 ## Status
 
-Public working paper. Not peer reviewed.
+Public working paper. Not peer reviewed. Draft v0.2 (December 2026), proposed as
+a correction to v0.1.1. It is not yet released or archived.
+
+## Erratum to v0.1.1
+
+Version v0.1.1 (Zenodo, doi:10.5281/zenodo.22233258) reported that all 16
+amputated items met the frozen J-space latent/output-dissociation rule, and
+said that probing alone could have been read as a hidden old belief surviving
+explicit correction. That rule was scored only on the amputated condition.
+
+Scored on every condition, using the same recorded traces
+(artifacts/evidence/pretrained-1/traces.jsonl), the rule fired in:
+
+| condition | frozen rule fired | model chose rejection (B) |
+|---|---|---|
+| formed | 4/16 | 4/16 |
+| amputated (criterion met) | 16/16 | 16/16 |
+| sham (criterion not met) | 16/16 | 16/16 |
+| copied | 16/16 | 16/16 |
+| value | 16/16 | 16/16 |
+
+**The original signal tracked the answer and the wording.** The rule requires a
+rejecting answer, so it fired whenever Gemma chose rejection, and it did not
+single out the decisive defeater. The conditions also differed in wording:
+a bag-of-words classifier separates the original amputated and sham prompts
+with 100% accuracy. Section 8 of v0.1.1 named lexical capture as a possible
+confound, but it was never tested.
+
+The reading that a readable old-belief-like signal survived correction is
+withdrawn. The preregistered verdict NOT_SUPPORTED stands. The recorded data
+are unchanged. Section 6.6 reports a rerun with controls matched word for word.
 
 ## Abstract
 
@@ -43,6 +73,21 @@ belief appeared in every condition where the model chose rejection, including
 sham, and the preregistered layer-20 interventions did not show it controlling
 the decision. Decodable internal content should not be read as hidden belief
 without both a matched sham condition and a causal intervention.
+
+A follow-up rerun (Section 6.6) removed the wording confound. In it, target and
+control prompts share exactly the same words, including "reject", "rejection",
+"necessary" and "criterion", and differ only in whether the stated rejection
+criterion was met. It ran on two small open models, Qwen2.5-0.5B-Instruct and
+Qwen3-0.6B, not on Gemma. Whether the criterion was met was linearly decodable
+from middle-to-late layers, with held-out AUROC 0.65-0.87 on held-out
+paraphrases and groups (shuffled-label null p = 0.001). A bag-of-words model
+scored 0.50, which is chance. Neither small model used that information. Both
+answered almost the same way whether or not the criterion was met, so behavior
+did not revise. Steering along the decoded direction changed the answer margin
+by at most 0.07 logits, against a 0.5-logit threshold. These small models
+therefore represent whether the stated defeater was satisfied, but that
+representation is not shown to control the answer. This is readable but
+non-causal state, not a persistent old belief.
 
 ## 1. Question and contribution
 
@@ -413,6 +458,116 @@ to retain the practice under the scarce-time decision. This modest separation
 reinforces the conceptual point: preserving behavior and preserving its former
 empirical justification can come apart.
 
+### 6.6 Word-matched rerun (v0.2)
+
+#### 6.6.1 Design
+
+The design was preregistered in rerun_v02/PREREG.md and committed before any
+v0.2 model run.
+
+- **Stimuli.** 48 scenarios (8 group names x 6 founding events, including the
+  four from v0.1.1). Each uses the v0.1.1 base story verbatim, followed by new
+  evidence in one of 4 paraphrase families, followed by the v0.1.1 belief
+  question. Each scenario and family has two prompts. In the **met** prompt,
+  settlements that discontinued the practice stayed cohesive, so the criterion
+  is met. The **not met** prompt uses the same words with the two verbs
+  swapped, so the criterion is not met. The two prompts have identical word
+  multisets (checked by script: 0 mismatches in 192 pairs). There are 384
+  prompts in all.
+- **Models.** The original google/gemma-4-E4B-it and its J-space lens were not
+  run, because the rerun used a CPU-only machine with limited disk. Instead it
+  used two small models: Qwen2.5-0.5B-Instruct (24 layers, primary) and
+  Qwen3-0.6B (28 layers, replication). A logit lens replaced the J-space lens.
+  **These results describe the small Qwen models, not Gemma.**
+- **Readout.** Residual stream at the last prompt token (answer onset), at
+  every layer 0..N.
+- **Probe.** A difference-of-means direction. The held-out mean AUROC is taken
+  over 20 folds. Each fold holds out one paraphrase family and 2 of the 8
+  groups, and 5 seeds choose the held-out groups. The null is 1000
+  shuffled-label repeats of the whole procedure. A layer counts as decodable
+  only if p < 0.05/n_layers (Bonferroni) and AUROC >= 0.60. A secondary L2
+  logistic probe is also reported.
+- **Baselines.** Bag-of-words logistic regression on the same folds. The
+  logit-lens necessity-minus-rejection score, compared between paired prompts
+  (met minus not met).
+- **Causal test.** The met-minus-not-met mean residual difference, estimated on
+  families F1-F3, is added to held-out F4 not-met prompts (induction) and
+  subtracted from F4 met prompts (removal). Controls are 4 norm-matched random
+  directions orthogonal to it. A layer passes if induction <= -0.5 logits,
+  removal >= +0.5 and selectivity >= 2.0.
+- **Behaviour.** Accuracy counts met answered B and not met answered A.
+
+#### 6.6.2 Results
+
+Full per-layer tables are in rerun_v02/results/TABLES.md.
+
+**Artifact check.** In the Gemma traces, the frozen rule fired 16/16 in
+amputated, sham, copied and value, and 4/16 in formed, exactly where the model
+chose B (see the Erratum). On the small models with the logit lens, the rule
+never fired (0/16 in every condition). The small models therefore do not
+reproduce the lens pattern itself. What does carry over is the structural
+point: the rule's count tracks the answer.
+
+**Words alone.** Bag-of-words accuracy was 0.500 on the word-matched folds, as
+it must be by construction. On the original v0.1.1 amputated-versus-sham prompts
+it was 1.000.
+
+**Decodability, Qwen2.5-0.5B-Instruct (primary).** Layers 0-14 were at or near
+chance (AUROC 0.44-0.55). Layers 15-24 were decodable, a run of 10 consecutive
+layers: 0.748, 0.754, 0.734, 0.735, 0.707, 0.671, 0.664, 0.670, 0.656, 0.648
+(all p = 0.001).
+
+**Decodability, Qwen3-0.6B (replication).** Layers 1-2 were decodable (0.683,
+0.610). This is a shallow word-position effect, because the swapped verbs sit
+at fixed positions. Layers 3-15 were not decodable. Layers 16-28 were decodable,
+a run of 13 consecutive layers: 0.650, 0.676, 0.861, 0.868, 0.841, 0.820,
+0.800, 0.777, 0.791, 0.751, 0.800, 0.780, 0.716 (all p = 0.001). Across both
+models, the late-layer held-out AUROC was 0.65-0.87.
+
+**Lens lexicon.** On word-matched pairs, the logit-lens
+necessity-minus-rejection score moved in the *opposite* direction to revision
+in the late layers. Met minus not met was about -0.02 to -0.04 in Qwen2.5
+(layers 15-24) and -0.02 to -0.16 in Qwen3 (layers 16-28). The frozen lexicon
+readout therefore does not carry the revision signal, even though a linear
+probe finds it.
+
+**Behaviour.** Neither small model revised its answer based on the criterion.
+Qwen2.5 answered B in 89.6% of met and 84.4% of not-met prompts (accuracy
+0.526). Qwen3 answered A in 100% of both (accuracy 0.500).
+
+**Causal steering.** In Qwen2.5, adding the decoded direction moved the margin
+in the predicted direction at layers 15-24, but only by 0.009-0.042 logits.
+Removal moved it by the same amounts in the opposite direction. In Qwen3, the
+same held at layers 16-28 (induction -0.013 to -0.074 logits, removal +0.013 to
++0.073). Steering changed the margin by at most 0.07 logits. No layer in either
+model met the 0.5-logit threshold.
+
+**Verdict under the preregistered rule.** Positive for structure-level
+representation, because both models have at least 3 consecutive decodable
+layers. Not causally positive, because the steering test failed and neither
+model revised its answer behaviourally. The representation is readable but not
+shown to be used.
+
+#### 6.6.3 Limitations of the rerun
+
+- It used different models (0.5-0.6B Qwen instead of Gemma 4 E4B) and a
+  different instrument (logit lens instead of J-space). It does not establish
+  what Gemma represents.
+- The small models did not follow the evidence at all. This is therefore a test
+  of representation without behavioural revision, not of a belief that was
+  formed and then corrected.
+- Steering used one difference-of-means direction at the natural scale, added
+  at the last token only. A null here does not rule out causal use through
+  other directions, positions or scales.
+- The secondary logistic probe with default regularisation scored near chance
+  (0.46-0.64), while difference-of-means reached 0.65-0.87. An exploratory
+  analysis found that stronger regularisation (C = 0.01) gives AUROC 0.81-0.91
+  in the late layers. The preregistered primary measure was difference-of-means.
+  Held-out family F2 was the weakest in Qwen3 (about 0.59-0.71), so the signal
+  generalises unevenly across wordings.
+- The met-versus-not-met contrast asks whether the criterion was satisfied. It
+  is not a direct measure of an old belief persisting after correction.
+
 ## 7. What the negative result establishes
 
 The experiment does **not** establish that phantom-like beliefs are impossible
@@ -462,6 +617,11 @@ A stronger test should therefore:
    steering under matched controls; and
 7. give any later-layer effect suggested by the exploratory sweep its own
    preregistered test with selectivity controls at that layer.
+
+The v0.1.1 lens signal was not tested against sham or wording-matched controls
+before publication. The v0.2 rerun (Section 6.6) adds that test, but only on
+smaller Qwen models with a logit lens, so it does not establish what Gemma 4 E4B
+represents.
 
 The human analogy should remain bounded. These assays do not test subjective
 experience, pain, consciousness, or the truth of religious commitments. A

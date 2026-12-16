@@ -9,6 +9,15 @@
 > effect, and the verdict remains `NOT_SUPPORTED`. See the corrected
 > [`PAPER.md`](PAPER.md), Section 6.3, for details.
 
+> **Update, December 2026 (draft v0.2).** A rerun with controls matched word for
+> word, on two small Qwen models (not Gemma), found that whether the stated
+> rejection criterion was met is decodable from middle-to-late layers (held-out
+> AUROC 0.65-0.87). Bag-of-words was at chance (0.50). Behavior did not revise,
+> and steering changed the answer by at most 0.07 logits. So the representation
+> is readable but not shown to be used. See the erratum and Section 6.6 in
+> [PAPER.md](PAPER.md), [RESULTS.md](RESULTS.md), and
+> [rerun_v02/](rerun_v02/).
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22233257.svg)](https://doi.org/10.5281/zenodo.22233257)
 
 Public research assays for distinguishing a programmed morphology mismatch from
