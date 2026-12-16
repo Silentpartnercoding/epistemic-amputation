@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<02:00,  2.58it/s]Loading weights:  48%|████▊     | 148/311 [00:00<00:00, 391.72it/s]Loading weights:  74%|███████▍  | 231/311 [00:00<00:00, 498.03it/s]Loading weights: 100%|█████████▉| 310/311 [00:00<00:00, 517.71it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 416.55it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/workspace/zapzip-llm/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+cache check: max |margin diff| vs full forward = 6.29425048828125e-05
+{"layer": 1, "dnorm": 0.0040610614232718945, "induction": 0.0008528629938761393, "removal": -0.0008673667907714844, "controls": [1.7881393432617188e-06, -0.0003087917963663737, 0.0008491277694702148, -0.0008285442988077799], "selectivity": 1.4997554328837956, "pass": false}
