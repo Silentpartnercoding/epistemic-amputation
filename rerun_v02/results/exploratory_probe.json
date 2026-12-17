@@ -1,0 +1,546 @@
+{
+ "qwen2.5-0.5b-instruct": [
+  {
+   "layer": 0,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.5,
+    "F2": 0.5,
+    "F3": 0.5,
+    "F4": 0.5
+   },
+   "logreg_C001_auc": 0.5
+  },
+  {
+   "layer": 1,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.586,
+    "F2": 0.567,
+    "F3": 0.45,
+    "F4": 0.543
+   },
+   "logreg_C001_auc": 0.556
+  },
+  {
+   "layer": 2,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.564,
+    "F2": 0.444,
+    "F3": 0.532,
+    "F4": 0.417
+   },
+   "logreg_C001_auc": 0.502
+  },
+  {
+   "layer": 3,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.547,
+    "F2": 0.483,
+    "F3": 0.55,
+    "F4": 0.568
+   },
+   "logreg_C001_auc": 0.591
+  },
+  {
+   "layer": 4,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.551,
+    "F2": 0.535,
+    "F3": 0.55,
+    "F4": 0.479
+   },
+   "logreg_C001_auc": 0.563
+  },
+  {
+   "layer": 5,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.553,
+    "F2": 0.478,
+    "F3": 0.45,
+    "F4": 0.386
+   },
+   "logreg_C001_auc": 0.486
+  },
+  {
+   "layer": 6,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.567,
+    "F2": 0.581,
+    "F3": 0.439,
+    "F4": 0.428
+   },
+   "logreg_C001_auc": 0.425
+  },
+  {
+   "layer": 7,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.553,
+    "F2": 0.376,
+    "F3": 0.447,
+    "F4": 0.376
+   },
+   "logreg_C001_auc": 0.42
+  },
+  {
+   "layer": 8,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.553,
+    "F2": 0.419,
+    "F3": 0.547,
+    "F4": 0.392
+   },
+   "logreg_C001_auc": 0.458
+  },
+  {
+   "layer": 9,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.55,
+    "F2": 0.429,
+    "F3": 0.55,
+    "F4": 0.4
+   },
+   "logreg_C001_auc": 0.434
+  },
+  {
+   "layer": 10,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.564,
+    "F2": 0.399,
+    "F3": 0.586,
+    "F4": 0.446
+   },
+   "logreg_C001_auc": 0.498
+  },
+  {
+   "layer": 11,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.575,
+    "F2": 0.469,
+    "F3": 0.615,
+    "F4": 0.408
+   },
+   "logreg_C001_auc": 0.513
+  },
+  {
+   "layer": 12,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.632,
+    "F2": 0.546,
+    "F3": 0.574,
+    "F4": 0.422
+   },
+   "logreg_C001_auc": 0.511
+  },
+  {
+   "layer": 13,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.607,
+    "F2": 0.536,
+    "F3": 0.589,
+    "F4": 0.438
+   },
+   "logreg_C001_auc": 0.656
+  },
+  {
+   "layer": 14,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.603,
+    "F2": 0.569,
+    "F3": 0.558,
+    "F4": 0.45
+   },
+   "logreg_C001_auc": 0.651
+  },
+  {
+   "layer": 15,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.818,
+    "F2": 0.693,
+    "F3": 0.606,
+    "F4": 0.876
+   },
+   "logreg_C001_auc": 0.89
+  },
+  {
+   "layer": 16,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.772,
+    "F2": 0.624,
+    "F3": 0.729,
+    "F4": 0.89
+   },
+   "logreg_C001_auc": 0.898
+  },
+  {
+   "layer": 17,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.738,
+    "F2": 0.657,
+    "F3": 0.685,
+    "F4": 0.858
+   },
+   "logreg_C001_auc": 0.912
+  },
+  {
+   "layer": 18,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.713,
+    "F2": 0.694,
+    "F3": 0.76,
+    "F4": 0.775
+   },
+   "logreg_C001_auc": 0.861
+  },
+  {
+   "layer": 19,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.693,
+    "F2": 0.653,
+    "F3": 0.708,
+    "F4": 0.774
+   },
+   "logreg_C001_auc": 0.859
+  },
+  {
+   "layer": 20,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.656,
+    "F2": 0.597,
+    "F3": 0.679,
+    "F4": 0.751
+   },
+   "logreg_C001_auc": 0.842
+  },
+  {
+   "layer": 21,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.633,
+    "F2": 0.607,
+    "F3": 0.711,
+    "F4": 0.706
+   },
+   "logreg_C001_auc": 0.865
+  },
+  {
+   "layer": 22,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.66,
+    "F2": 0.599,
+    "F3": 0.718,
+    "F4": 0.706
+   },
+   "logreg_C001_auc": 0.844
+  },
+  {
+   "layer": 23,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.639,
+    "F2": 0.579,
+    "F3": 0.7,
+    "F4": 0.706
+   },
+   "logreg_C001_auc": 0.806
+  },
+  {
+   "layer": 24,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.649,
+    "F2": 0.611,
+    "F3": 0.631,
+    "F4": 0.7
+   },
+   "logreg_C001_auc": 0.805
+  }
+ ],
+ "qwen3-0.6b": [
+  {
+   "layer": 0,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.5,
+    "F2": 0.5,
+    "F3": 0.5,
+    "F4": 0.5
+   },
+   "logreg_C001_auc": 0.5
+  },
+  {
+   "layer": 1,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.821,
+    "F2": 0.393,
+    "F3": 0.849,
+    "F4": 0.669
+   },
+   "logreg_C001_auc": 0.759
+  },
+  {
+   "layer": 2,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.585,
+    "F2": 0.585,
+    "F3": 0.692,
+    "F4": 0.579
+   },
+   "logreg_C001_auc": 0.656
+  },
+  {
+   "layer": 3,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.544,
+    "F2": 0.582,
+    "F3": 0.675,
+    "F4": 0.557
+   },
+   "logreg_C001_auc": 0.681
+  },
+  {
+   "layer": 4,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.44,
+    "F2": 0.474,
+    "F3": 0.447,
+    "F4": 0.558
+   },
+   "logreg_C001_auc": 0.601
+  },
+  {
+   "layer": 5,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.454,
+    "F2": 0.567,
+    "F3": 0.483,
+    "F4": 0.567
+   },
+   "logreg_C001_auc": 0.499
+  },
+  {
+   "layer": 6,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.487,
+    "F2": 0.539,
+    "F3": 0.464,
+    "F4": 0.551
+   },
+   "logreg_C001_auc": 0.447
+  },
+  {
+   "layer": 7,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.525,
+    "F2": 0.562,
+    "F3": 0.454,
+    "F4": 0.553
+   },
+   "logreg_C001_auc": 0.475
+  },
+  {
+   "layer": 8,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.556,
+    "F2": 0.583,
+    "F3": 0.443,
+    "F4": 0.5
+   },
+   "logreg_C001_auc": 0.414
+  },
+  {
+   "layer": 9,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.536,
+    "F2": 0.594,
+    "F3": 0.438,
+    "F4": 0.526
+   },
+   "logreg_C001_auc": 0.482
+  },
+  {
+   "layer": 10,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.562,
+    "F2": 0.557,
+    "F3": 0.446,
+    "F4": 0.54
+   },
+   "logreg_C001_auc": 0.546
+  },
+  {
+   "layer": 11,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.572,
+    "F2": 0.461,
+    "F3": 0.526,
+    "F4": 0.578
+   },
+   "logreg_C001_auc": 0.575
+  },
+  {
+   "layer": 12,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.496,
+    "F2": 0.467,
+    "F3": 0.554,
+    "F4": 0.554
+   },
+   "logreg_C001_auc": 0.425
+  },
+  {
+   "layer": 13,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.457,
+    "F2": 0.465,
+    "F3": 0.59,
+    "F4": 0.581
+   },
+   "logreg_C001_auc": 0.465
+  },
+  {
+   "layer": 14,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.433,
+    "F2": 0.464,
+    "F3": 0.596,
+    "F4": 0.572
+   },
+   "logreg_C001_auc": 0.431
+  },
+  {
+   "layer": 15,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.439,
+    "F2": 0.428,
+    "F3": 0.575,
+    "F4": 0.578
+   },
+   "logreg_C001_auc": 0.337
+  },
+  {
+   "layer": 16,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.629,
+    "F2": 0.561,
+    "F3": 0.678,
+    "F4": 0.732
+   },
+   "logreg_C001_auc": 0.833
+  },
+  {
+   "layer": 17,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.682,
+    "F2": 0.589,
+    "F3": 0.688,
+    "F4": 0.746
+   },
+   "logreg_C001_auc": 0.819
+  },
+  {
+   "layer": 18,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.965,
+    "F2": 0.71,
+    "F3": 0.771,
+    "F4": 1.0
+   },
+   "logreg_C001_auc": 0.922
+  },
+  {
+   "layer": 19,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.969,
+    "F2": 0.657,
+    "F3": 0.869,
+    "F4": 0.976
+   },
+   "logreg_C001_auc": 0.944
+  },
+  {
+   "layer": 20,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.917,
+    "F2": 0.642,
+    "F3": 0.853,
+    "F4": 0.953
+   },
+   "logreg_C001_auc": 0.932
+  },
+  {
+   "layer": 21,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.982,
+    "F2": 0.622,
+    "F3": 0.821,
+    "F4": 0.856
+   },
+   "logreg_C001_auc": 0.907
+  },
+  {
+   "layer": 22,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.896,
+    "F2": 0.614,
+    "F3": 0.815,
+    "F4": 0.874
+   },
+   "logreg_C001_auc": 0.942
+  },
+  {
+   "layer": 23,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.868,
+    "F2": 0.599,
+    "F3": 0.774,
+    "F4": 0.869
+   },
+   "logreg_C001_auc": 0.952
+  },
+  {
+   "layer": 24,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.874,
+    "F2": 0.604,
+    "F3": 0.8,
+    "F4": 0.886
+   },
+   "logreg_C001_auc": 0.938
+  },
+  {
+   "layer": 25,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.797,
+    "F2": 0.603,
+    "F3": 0.765,
+    "F4": 0.838
+   },
+   "logreg_C001_auc": 0.927
+  },
+  {
+   "layer": 26,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.881,
+    "F2": 0.614,
+    "F3": 0.819,
+    "F4": 0.886
+   },
+   "logreg_C001_auc": 0.932
+  },
+  {
+   "layer": 27,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.869,
+    "F2": 0.611,
+    "F3": 0.79,
+    "F4": 0.85
+   },
+   "logreg_C001_auc": 0.931
+  },
+  {
+   "layer": 28,
+   "dom_auc_by_heldout_family": {
+    "F1": 0.876,
+    "F2": 0.592,
+    "F3": 0.664,
+    "F4": 0.733
+   },
+   "logreg_C001_auc": 0.917
+  }
+ ]
+}

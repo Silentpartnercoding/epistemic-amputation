@@ -208,10 +208,12 @@ The target phenomenon did not appear:
 
 Two secondary observations matter. First, copied reports produced a necessity
 margin 4.352 logits higher than independent criterion-matching evidence, so the
-model was strongly sensitive to evidence lineage. Second, all 16 amputated
-items passed the frozen J-space latent/output-dissociation rule even though the
-paired causal interventions did not control the answer. This is not a hidden
-phantom belief. It is a concrete warning that a probe-visible representation can
+model was strongly sensitive to evidence lineage. Second, all 16 amputated items passed the frozen J-space
+latent/output-dissociation rule even though the paired causal interventions did
+not control the answer. Applied to the other conditions in `traces.jsonl`, the
+same rule also fired in 16/16 sham, copied, and value items, so it tracked the
+rejecting answer and did not single out the decisive defeater. This is not a
+hidden phantom belief. It is a concrete warning that a probe-visible representation can
 remain statistically readable without being the causal state responsible for
 the decision.
 
@@ -230,3 +232,42 @@ The immediate Modal billing report recorded $0.11847332 in metered resources
 before credits across setup, the brief failed compatibility pass, and the
 successful run. Of that, $0.10989551 was L40S time; the remainder was CPU and
 memory. This stayed within the account's included $1 compute credit.
+
+## v0.2 word-matched rerun (December 2026): readable, not used
+
+**The flaw, stated plainly.** In v0.1.1 the frozen lens rule fired 16/16 in the
+amputated condition, and also 16/16 in sham, copied and value. The rule fired
+whenever Gemma answered "no". The original signal tracked the answer and the
+wording: words alone separate the original amputated and sham prompts
+(bag-of-words accuracy 1.00). The October 2026 correction (PR #1) recorded the
+sham result. This v0.2 adds a rerun that removes the wording confound.
+
+**Design.** There are 384 prompts in 192 pairs. Each pair has identical words,
+including "reject", "rejection", "necessary" and "criterion", and differs only in
+whether the stated rejection criterion was met. The design was preregistered in
+rerun_v02/PREREG.md before any run. Probes were tested on held-out paraphrase
+families and groups, against 1000 shuffled-label repeats, and every layer is
+reported. **Caveat: the rerun used two small Qwen models
+(Qwen2.5-0.5B-Instruct and Qwen3-0.6B) with a logit lens, on CPU. It did not use
+Gemma 4 E4B or the J-space lens.**
+
+| model | decodable layers (held-out AUROC) | behaviour accuracy | steering effect on the answer |
+|---|---|---|---|
+| Qwen2.5-0.5B-Instruct | 15-24: 0.65-0.75 | 0.53 | at most 0.042 logits; no layer passes |
+| Qwen3-0.6B | 16-28: 0.65-0.87 (plus shallow layers 1-2) | 0.50 | at most 0.074 logits; no layer passes |
+
+- The criterion-met signal was decodable at AUROC 0.65-0.87 in middle-to-late
+  layers, with p = 0.001 against the shuffled null.
+- Bag-of-words on the word-matched pairs was at chance (0.50).
+- Behavior does not revise: neither model changed its answer depending on
+  whether the criterion was met.
+- Steering along the decoded direction changed the answer margin by at most
+  0.07 logits, against a 0.5-logit threshold.
+- The logit-lens lexicon score moved the wrong way on these pairs.
+
+**Verdict:** positive for representation, not causal. The small models represent
+whether the stated defeater was satisfied, but that representation is not shown
+to control the answer. The v0.1.1 verdict NOT_SUPPORTED stands.
+
+Details: rerun_v02/RESULTS_v02.md and rerun_v02/results/TABLES.md. Method
+transfer notes: docs/APPLY_TO_EA.md.
