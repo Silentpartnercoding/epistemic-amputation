@@ -6,8 +6,8 @@ license: MIT
 authors:
   - given-names: "James Siyuan"
     family-names: "He"
-version: 0.1.1
-date-released: 2026-09-01
+version: 0.2
+date-released: 2026-12-16
 doi: 10.5281/zenodo.22233258
 repository-code: "https://github.com/Silentpartnercoding/epistemic-amputation"
 url: "https://silentpartnercoding.github.io/epistemic-amputation/"
