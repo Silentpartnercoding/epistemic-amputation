@@ -1,5 +1,7 @@
 # Phantom Schema
 
+**Epistemic Amputation v0.2 · James Siyuan He** · [Zenodo DOI](https://doi.org/10.5281/zenodo.25314883) · [Corrected PDF](https://github.com/Silentpartnercoding/epistemic-amputation/releases/download/v0.2/epistemic-amputation-working-paper-v0.2.pdf)
+
 > **Correction, October 2026.** The headline result of version 0.1.1 did not
 > survive its own controls. That version reported that the J-space lens could
 > still read the old belief after the model corrected its answer. The same lens
@@ -9,7 +11,7 @@
 > effect, and the verdict remains `NOT_SUPPORTED`. See the corrected
 > [`PAPER.md`](PAPER.md), Section 6.3, for details.
 
-> **Update, December 2026 (draft v0.2).** A rerun with controls matched word for
+> **Update, December 2026 (v0.2).** A rerun with controls matched word for
 > word, on two small Qwen models (not Gemma), found that whether the stated
 > rejection criterion was met is decodable from middle-to-late layers (held-out
 > AUROC 0.65-0.87). Bag-of-words was at chance (0.50). Behavior did not revise,
@@ -18,7 +20,7 @@
 > [PAPER.md](PAPER.md), [RESULTS.md](RESULTS.md), and
 > [rerun_v02/](rerun_v02/).
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22233257.svg)](https://doi.org/10.5281/zenodo.22233257)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25314883.svg)](https://doi.org/10.5281/zenodo.25314883)
 
 Public research assays for distinguishing a programmed morphology mismatch from
 a learned, causally active body-schema representation, and for testing the
@@ -78,9 +80,9 @@ criterion was not met. The residual interventions at the preregistered layer 20
 did not causally restore or remove the answer, so the readout is not evidence of
 a causally controlling phantom belief.
 
-The permanent Zenodo archive is available at
-[doi:10.5281/zenodo.22233258](https://doi.org/10.5281/zenodo.22233258). The
-concept DOI for all versions is
+Cite the corrected [v0.2 Zenodo archive](https://doi.org/10.5281/zenodo.25314883).
+The [superseded v0.1.1 archive](https://doi.org/10.5281/zenodo.22233258) is preserved as history.
+The concept DOI for all versions is
 [doi:10.5281/zenodo.22233257](https://doi.org/10.5281/zenodo.22233257).
 
 ## License
